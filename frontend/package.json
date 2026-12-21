@@ -281,7 +281,7 @@
         "motion": "^12.26.1",
         "natural-orderby": "^3.0.2",
         "oxfmt": "catalog:",
-        "papaparse": "^5.4.1",
+        "papaparse": "^5.7.1",
         "pmtiles": "^2.11.0",
         "posthog-js": "catalog:",
         "query-selector-shadow-dom": "catalog:",
