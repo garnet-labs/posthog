@@ -25,7 +25,10 @@ function getS3Client(): S3Client {
             region: config.s3Region,
             ...(config.s3Endpoint ? { endpoint: config.s3Endpoint, forcePathStyle: true } : {}),
             ...(requestHandler ? { requestHandler } : {}),
-            credentials: defaultProvider({ clientConfig: { requestHandler: new NodeHttpHandler() } }),
+            // S3 goes through the proxy, but credential refresh must dial direct
+            // (the SDK does not honor NO_PROXY). The default credential provider
+            // does this on its own, so long as we don't hand it our proxied
+            // requestHandler.
         })
     }
     return s3Client
